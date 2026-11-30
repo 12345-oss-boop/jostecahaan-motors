@@ -13,10 +13,15 @@ export function StatusBadge({ status }: { status: VehicleStatus }) {
   )
 }
 
-/** Marks sample content so it is never mistaken for real stock. */
+/**
+ * Marks sample content so it is never mistaken for real stock.
+ * Solid charcoal with ivory text, so it stays readable on any photo.
+ */
 export function DemoBadge() {
   return (
-    <span className={`${badge} bg-gold/15 text-gold-light ring-1 ring-gold/30 backdrop-blur-sm`}>
+    <span
+      className={`${badge} bg-charcoal text-ivory shadow-sm ring-1 shadow-black/40 ring-gold/50`}
+    >
       Demo listing
     </span>
   )
