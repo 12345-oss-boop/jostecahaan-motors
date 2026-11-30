@@ -6,7 +6,7 @@ import { Logo } from '@/components/ui/Logo'
 import { footerNav, routes } from '@/config/routes'
 import { site } from '@/config/site'
 import { usingDemoInventory } from '@/features/vehicles/vehicleService'
-import { phoneLink, whatsappLink } from '@/lib/contact'
+import { emailLink, phoneLink, whatsappLink } from '@/lib/contact'
 
 const currentYear = new Date().getFullYear()
 
@@ -55,6 +55,11 @@ export function SiteFooter() {
             <li>
               <a href={phoneLink()} className="transition-colors hover:text-ivory">
                 {site.contact.phoneDisplay}
+              </a>
+            </li>
+            <li>
+              <a href={emailLink()} className="break-words transition-colors hover:text-ivory">
+                {site.contact.email}
               </a>
             </li>
             <li>

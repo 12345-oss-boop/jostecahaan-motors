@@ -9,3 +9,9 @@ export function whatsappLink(message?: string): string {
 export function phoneLink(): string {
   return `tel:${site.contact.phone}`
 }
+
+/** mailto: link to the business email, with an optional subject line. */
+export function emailLink(subject?: string): string {
+  const base = `mailto:${site.contact.email}`
+  return subject ? `${base}?subject=${encodeURIComponent(subject)}` : base
+}

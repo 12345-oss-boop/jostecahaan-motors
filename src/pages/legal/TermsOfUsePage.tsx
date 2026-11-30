@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { Confirm, LegalLayout, type LegalSection } from '@/components/legal/LegalLayout'
 import { routes } from '@/config/routes'
 import { site } from '@/config/site'
+import { emailLink } from '@/lib/contact'
 
 const sections: LegalSection[] = [
   {
@@ -155,8 +156,8 @@ const sections: LegalSection[] = [
     body: (
       <p>
         We may update these terms from time to time; the version on this page applies. Questions
-        about these terms can be sent to us on {site.contact.phoneDisplay}.{' '}
-        <Confirm>effective date and a contact email address</Confirm>
+        about these terms can be sent to us on {site.contact.phoneDisplay} or by email at{' '}
+        <a href={emailLink()}>{site.contact.email}</a>. <Confirm>effective date</Confirm>
       </p>
     ),
   },

@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/layout/PageHeader'
 import { Seo } from '@/components/seo/Seo'
 import { Container } from '@/components/ui/Container'
 import { site } from '@/config/site'
+import { emailLink } from '@/lib/contact'
 
 const tips = [
   'The vehicle you are interested in, or the type of car you are looking for',
@@ -18,6 +19,17 @@ export function ContactPage() {
       value: site.location.streetAddress ?? `${site.location.city}, ${site.location.country}`,
     },
     { label: 'Phone & WhatsApp', value: site.contact.phoneDisplay },
+    {
+      label: 'Email',
+      value: (
+        <a
+          href={emailLink()}
+          className="break-words text-ivory underline-offset-4 transition-colors hover:text-gold hover:underline"
+        >
+          {site.contact.email}
+        </a>
+      ),
+    },
     { label: 'Opening hours', value: <OpeningHours className="max-w-sm" /> },
   ]
 

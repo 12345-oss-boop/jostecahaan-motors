@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { Confirm, LegalLayout, type LegalSection } from '@/components/legal/LegalLayout'
 import { routes } from '@/config/routes'
 import { site } from '@/config/site'
+import { emailLink } from '@/lib/contact'
 
 /*
  * Reflects how the website ACTUALLY works today (audited during Step 2):
@@ -9,7 +10,7 @@ import { site } from '@/config/site'
  *   Router's scroll position per page in sessionStorage (no personal data,
  *   cleared when the tab closes);
  * - no forms that send data to the website's servers;
- * - enquiries happen on WhatsApp or by phone, started by the visitor;
+ * - enquiries happen on WhatsApp, by phone or by email, started by the visitor;
  * - Sell Your Car details are prepared in the browser and only sent when the
  *   visitor sends the WhatsApp message; photos are not uploaded by the site.
  * Update this page BEFORE enabling online submissions (Supabase) or analytics.
@@ -33,7 +34,7 @@ const sections: LegalSection[] = [
           </li>
           <li>Phone and WhatsApp: {site.contact.phoneDisplay}</li>
           <li>
-            Email for privacy requests: <Confirm>email address</Confirm>
+            Email (including privacy requests): <a href={emailLink()}>{site.contact.email}</a>
           </li>
           <li>
             Registration with the Office of the Data Protection Commissioner (ODPC):{' '}
@@ -69,18 +70,20 @@ const sections: LegalSection[] = [
   },
   {
     id: 'enquiries',
-    title: 'Vehicle enquiries by WhatsApp or phone',
+    title: 'Vehicle enquiries by WhatsApp, phone or email',
     body: (
       <>
         <p>
           When you tap a <strong>WhatsApp</strong> button, the website opens WhatsApp with a
           suggested message, for example naming the vehicle you are viewing and including a link to
           its page. Nothing is sent until you choose to send the message from your own WhatsApp
-          account. When you tap <strong>Call</strong>, your phone dials our number.
+          account. When you tap <strong>Call</strong>, your phone dials our number. When you tap our
+          email address, your own email app opens a new message to us.
         </p>
         <p>If you contact us, we receive:</p>
         <ul>
           <li>your phone number, WhatsApp name and profile details visible to us;</li>
+          <li>if you email us, your email address and name as shown by your email provider;</li>
           <li>the content of your messages or call, including any photos or documents you send.</li>
         </ul>
         <p>
@@ -198,9 +201,10 @@ const sections: LegalSection[] = [
           <li>ask for a copy of your data in a portable format, where this applies.</li>
         </ul>
         <p>
-          To make a request, contact us on {site.contact.phoneDisplay} or by email{' '}
-          <Confirm>privacy email address</Confirm>. If you are not satisfied with our response, you
-          may complain to the Office of the Data Protection Commissioner (ODPC).
+          To make a request, contact us on {site.contact.phoneDisplay} or by email at{' '}
+          <a href={emailLink('Privacy request')}>{site.contact.email}</a>. If you are not satisfied
+          with our response, you may complain to the Office of the Data Protection Commissioner
+          (ODPC).
         </p>
       </>
     ),

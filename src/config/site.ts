@@ -29,6 +29,8 @@ export const site = {
     /** Phone number for the "Call" button (E.164 format). */
     phone: '+254115401635',
     phoneDisplay: '+254 115 401 635',
+    /** Official business email (also used for privacy requests). */
+    email: 'info@jostecahaanmotors.co.ke',
   },
   /**
    * Official social accounts. Paste each verified profile URL in place of
