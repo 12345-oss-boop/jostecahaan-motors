@@ -39,3 +39,36 @@ export function ArrowIcon({ className = 'size-4' }: IconProps) {
     </svg>
   )
 }
+
+function StrokeIcon({ className = 'size-5', d }: IconProps & { d: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d={d} />
+    </svg>
+  )
+}
+
+export function ChevronLeftIcon(props: IconProps) {
+  return <StrokeIcon {...props} d="M15 5l-7 7 7 7" />
+}
+
+export function ChevronRightIcon(props: IconProps) {
+  return <StrokeIcon {...props} d="M9 5l7 7-7 7" />
+}
+
+export function CloseIcon(props: IconProps) {
+  return <StrokeIcon {...props} d="M6 6l12 12M18 6L6 18" />
+}
+
+export function ExpandIcon(props: IconProps) {
+  return <StrokeIcon {...props} d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+}

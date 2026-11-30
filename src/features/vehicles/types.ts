@@ -18,9 +18,25 @@ export type FuelType = (typeof fuelTypes)[number]
 export type Drive = '2WD' | '4WD' | 'AWD'
 export type Condition = 'Foreign Used' | 'Locally Used' | 'New'
 
+/** The standard gallery views, in the recommended display order. */
+export const imageViews = [
+  'front-three-quarter',
+  'side-profile',
+  'rear-three-quarter',
+  'dashboard',
+  'front-seats',
+  'rear-cabin-seats',
+] as const
+export type ImageView = (typeof imageViews)[number]
+
 export type VehicleImage = {
   src: string
   alt: string
+  /**
+   * Which view the photo shows. Optional: when missing, the label is taken
+   * from the file name (e.g. "04-dashboard.webp"), or left generic.
+   */
+  view?: ImageView
 }
 
 export type Vehicle = {
