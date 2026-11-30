@@ -91,6 +91,10 @@ export function HomePage() {
                 Contact us
               </ButtonLink>
             </div>
+            <p className="mt-12 flex items-center gap-4 font-display text-xl text-ivory-muted italic sm:text-2xl">
+              <span aria-hidden="true" className="h-px w-10 shrink-0 bg-gold" />
+              {site.slogan}
+            </p>
           </div>
 
           {/* Showroom panel — swap for a genuine photograph when the client supplies one. */}

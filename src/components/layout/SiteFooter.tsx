@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { Container } from '@/components/ui/Container'
-import { Wordmark } from '@/components/ui/Wordmark'
+import { OpeningHours } from '@/components/contact/OpeningHours'
+import { Logo } from '@/components/ui/Logo'
 import { primaryNav } from '@/config/routes'
 import { site } from '@/config/site'
 import { usingDemoInventory } from '@/features/vehicles/vehicleService'
@@ -13,7 +14,11 @@ export function SiteFooter() {
     <footer className="border-t border-line bg-charcoal">
       <Container className="grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-5">
-          <Wordmark />
+          <Logo className="h-28 w-auto sm:h-32" />
+          <p className="mt-6 flex items-center gap-3 font-display text-lg text-ivory italic sm:text-xl">
+            <span aria-hidden="true" className="h-px w-8 shrink-0 bg-gold" />
+            {site.slogan}
+          </p>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-ivory-muted">
             Carefully selected vehicles, honest pricing in Kenyan Shillings, and a personal buying
             experience in {site.location.city}.
@@ -54,13 +59,15 @@ export function SiteFooter() {
                 WhatsApp enquiries
               </a>
             </li>
-            {site.openingHours && <li>{site.openingHours}</li>}
           </ul>
+          <p className="eyebrow mt-10">Opening hours</p>
+          <OpeningHours size="compact" className="mt-5 max-w-xs" />
         </div>
       </Container>
 
       <div className="border-t border-line">
-        <Container className="flex flex-col gap-2 py-6 text-xs text-ivory-faint sm:flex-row sm:justify-between">
+        {/* Extra bottom space keeps the last lines clear of the floating WhatsApp button. */}
+        <Container className="flex flex-col gap-2 pt-6 pb-28 text-xs text-ivory-faint sm:flex-row sm:justify-between 2xl:pb-6">
           <p>
             © {currentYear} {site.name}. All rights reserved.
           </p>

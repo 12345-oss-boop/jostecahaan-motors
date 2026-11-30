@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router'
 import { Seo } from '@/components/seo/Seo'
-import { Wordmark } from '@/components/ui/Wordmark'
+import { Logo } from '@/components/ui/Logo'
 
 /**
  * Shell for the admin area. Loaded lazily (see app/router.tsx).
@@ -13,7 +13,7 @@ export function AdminLayout() {
       <Seo title="Admin" noIndex />
       <header className="border-b border-line">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-          <Wordmark size="sm" />
+          <Logo className="h-10 w-auto" />
           <span className="eyebrow">Admin</span>
         </div>
       </header>

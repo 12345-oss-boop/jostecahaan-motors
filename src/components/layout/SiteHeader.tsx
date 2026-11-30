@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import { Container } from '@/components/ui/Container'
-import { Wordmark } from '@/components/ui/Wordmark'
+import { HeaderLogo } from '@/components/ui/Logo'
 import { WhatsAppIcon } from '@/components/ui/Icons'
 import { primaryNav } from '@/config/routes'
 import { whatsappLink } from '@/lib/contact'
@@ -19,8 +19,8 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-ink/90 backdrop-blur-md">
-      <Container className="flex h-18 items-center justify-between">
-        <Wordmark />
+      <Container className="flex h-16 items-center justify-between sm:h-20">
+        <HeaderLogo />
 
         <nav aria-label="Main" className="hidden items-center gap-10 md:flex">
           {primaryNav.map((item) => (

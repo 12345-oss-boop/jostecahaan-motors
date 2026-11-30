@@ -1,4 +1,5 @@
 import { EnquiryButtons } from '@/components/contact/EnquiryButtons'
+import { OpeningHours } from '@/components/contact/OpeningHours'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Seo } from '@/components/seo/Seo'
 import { Container } from '@/components/ui/Container'
@@ -17,7 +18,7 @@ export function ContactPage() {
       value: site.location.streetAddress ?? `${site.location.city}, ${site.location.country}`,
     },
     { label: 'Phone & WhatsApp', value: site.contact.phoneDisplay },
-    { label: 'Opening hours', value: site.openingHours ?? 'To be confirmed' },
+    { label: 'Opening hours', value: <OpeningHours className="max-w-sm" /> },
   ]
 
   return (
