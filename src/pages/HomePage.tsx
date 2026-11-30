@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import { BrandGrid } from '@/components/brands/BrandGrid'
 import { EnquiryButtons } from '@/components/contact/EnquiryButtons'
+import { ReviewList } from '@/components/reviews/ReviewList'
 import { Seo } from '@/components/seo/Seo'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { Container } from '@/components/ui/Container'
@@ -8,6 +10,7 @@ import { ArrowIcon } from '@/components/ui/Icons'
 import { DemoNotice } from '@/components/vehicles/DemoNotice'
 import { VehicleArtwork } from '@/components/vehicles/VehicleArtwork'
 import { VehicleGrid } from '@/components/vehicles/VehicleGrid'
+import { VehicleSearch } from '@/components/vehicles/VehicleSearch'
 import { routes } from '@/config/routes'
 import { site } from '@/config/site'
 import { useFeaturedVehicles } from '@/features/vehicles/queries'
@@ -124,6 +127,16 @@ export function HomePage() {
         </Container>
       </section>
 
+      {/* Vehicle search */}
+      <section aria-labelledby="search-heading" className="border-b border-line">
+        <Container className="py-12 sm:py-14">
+          <h2 id="search-heading" className="eyebrow mb-5">
+            Find a vehicle
+          </h2>
+          <VehicleSearch />
+        </Container>
+      </section>
+
       {/* Featured vehicles */}
       <section className="border-b border-line">
         <Container className="py-20 sm:py-28">
@@ -179,6 +192,26 @@ export function HomePage() {
         </Container>
       </section>
 
+      {/* Brands */}
+      <section className="border-b border-line">
+        <Container className="py-20 sm:py-28">
+          <SectionHeading
+            eyebrow="Brands"
+            title="Browse by manufacturer."
+            action={
+              <ButtonLink
+                to={routes.brands}
+                variant="ghost"
+                className="-mx-6 self-start sm:self-auto"
+              >
+                All brands <ArrowIcon />
+              </ButtonLink>
+            }
+          />
+          <BrandGrid className="mt-12" />
+        </Container>
+      </section>
+
       {/* Principles */}
       <section className="border-b border-line">
         <Container className="grid gap-12 py-20 sm:py-28 lg:grid-cols-12">
@@ -225,6 +258,48 @@ export function HomePage() {
               </li>
             ))}
           </ol>
+        </Container>
+      </section>
+
+      {/* Sell your car */}
+      <section className="border-b border-line bg-charcoal">
+        <Container className="grid gap-10 py-20 sm:py-24 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="eyebrow">Sell your car</p>
+            <h2 className="mt-5 font-display text-4xl leading-tight font-medium sm:text-5xl">
+              Thinking of selling?
+            </h2>
+            <p className="mt-5 max-w-lg text-sm leading-relaxed text-ivory-muted sm:text-base">
+              Offer your vehicle to us directly, or ask us to sell it for you on consignment. Share
+              the details and photos, and we will review them and get back to you.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
+            <ButtonLink to={routes.sellYourCar}>
+              Sell your car
+              <ArrowIcon />
+            </ButtonLink>
+          </div>
+        </Container>
+      </section>
+
+      {/* Reviews */}
+      <section className="border-b border-line">
+        <Container className="py-20 sm:py-28">
+          <SectionHeading
+            eyebrow="Reviews"
+            title="In our customers’ words."
+            action={
+              <ButtonLink
+                to={routes.reviews}
+                variant="ghost"
+                className="-mx-6 self-start sm:self-auto"
+              >
+                All reviews <ArrowIcon />
+              </ButtonLink>
+            }
+          />
+          <ReviewList limit={3} className="mt-12" />
         </Container>
       </section>
 

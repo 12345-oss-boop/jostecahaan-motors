@@ -4,7 +4,7 @@ import { Seo } from '@/components/seo/Seo'
 import { ButtonAnchor, ButtonLink } from '@/components/ui/ButtonLink'
 import { Container } from '@/components/ui/Container'
 import { WhatsAppIcon } from '@/components/ui/Icons'
-import { DemoBadge, StatusBadge } from '@/components/vehicles/Badges'
+import { CategoryBadge, DemoBadge, StatusBadge } from '@/components/vehicles/Badges'
 import { DemoNotice } from '@/components/vehicles/DemoNotice'
 import { SpecList } from '@/components/vehicles/SpecList'
 import { VehicleGallery } from '@/components/vehicles/VehicleGallery'
@@ -107,6 +107,7 @@ export function VehicleDetailsPage() {
           {/* Summary + enquiry. Sticks beside the gallery on large screens. */}
           <aside className="lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
             <div className="flex flex-wrap gap-2">
+              <CategoryBadge category={vehicle.category} />
               <StatusBadge status={vehicle.status} />
               {vehicle.isDemo && <DemoBadge />}
             </div>

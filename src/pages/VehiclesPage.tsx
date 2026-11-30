@@ -8,7 +8,13 @@ import { DemoNotice } from '@/components/vehicles/DemoNotice'
 import { VehicleFilters } from '@/components/vehicles/VehicleFilters'
 import { VehicleGrid } from '@/components/vehicles/VehicleGrid'
 import { site } from '@/config/site'
-import { applyFilters, availableMakes, parseFilters } from '@/features/vehicles/filters'
+import {
+  applyFilters,
+  availableMakes,
+  availableModels,
+  countActiveFilters,
+  parseFilters,
+} from '@/features/vehicles/filters'
 import { useVehicles } from '@/features/vehicles/queries'
 import { usingDemoInventory } from '@/features/vehicles/vehicleService'
 
@@ -20,6 +26,16 @@ export function VehiclesPage() {
 
   const results = useMemo(() => applyFilters(vehicles ?? [], filters), [vehicles, filters])
   const makes = useMemo(() => availableMakes(vehicles ?? []), [vehicles])
+  const models = useMemo(
+    () => availableModels(vehicles ?? [], filters.make),
+    [vehicles, filters.make],
+  )
+  const heading =
+    filters.category === 'new'
+      ? { seo: 'New Cars', title: 'New cars' }
+      : filters.category === 'used'
+        ? { seo: 'Used Cars', title: 'Used cars' }
+        : { seo: 'Inventory', title: 'Vehicles for sale' }
 
   function updateFilter(key: string, value: string | null) {
     setParams(
@@ -27,6 +43,8 @@ export function VehiclesPage() {
         const next = new URLSearchParams(prev)
         if (value === null) next.delete(key)
         else next.set(key, value)
+        // A model only makes sense for the make it belongs to.
+        if (key === 'make') next.delete('model')
         return next
       },
       { replace: true, preventScrollReset: true },
@@ -40,12 +58,12 @@ export function VehiclesPage() {
   return (
     <>
       <Seo
-        title="Inventory"
+        title={heading.seo}
         description={`Browse vehicles for sale at ${site.name}, ${site.location.city}. Prices in Kenyan Shillings.`}
       />
       <PageHeader
         eyebrow="Inventory"
-        title="Vehicles for sale"
+        title={heading.title}
         intro="Every listing shows its price in Kenyan Shillings. Enquire on WhatsApp and we will reply with full details."
       />
 
@@ -55,6 +73,7 @@ export function VehiclesPage() {
         <VehicleFilters
           filters={filters}
           makes={makes}
+          models={models}
           onChange={updateFilter}
           onReset={resetFilters}
         />
@@ -71,13 +90,18 @@ export function VehiclesPage() {
           </p>
         ) : !isPending && results.length === 0 ? (
           <div className="border border-dashed border-line px-6 py-16 text-center sm:px-12">
-            <p className="font-display text-3xl text-ivory">No vehicles match those filters.</p>
+            <p className="font-display text-3xl text-ivory">
+              {filters.category && countActiveFilters(filters) === 1
+                ? `No ${filters.category} vehicles are listed at the moment.`
+                : 'No vehicles match those filters.'}
+            </p>
             <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-ivory-muted">
-              Try widening your search, or tell us what you are looking for.
+              Try widening your search, or tell us what you are looking for and we will let you know
+              what is available.
             </p>
             <EnquiryButtons
               className="mt-8 justify-center"
-              message={`Hello ${site.shortName}, I'm looking for a vehicle and couldn't find it on your website.`}
+              message={`Hello ${site.shortName}, I'm looking for ${filters.category === 'new' ? 'a new' : filters.category === 'used' ? 'a used' : 'a'} vehicle and couldn't find it on your website.`}
             />
           </div>
         ) : (

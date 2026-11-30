@@ -3,6 +3,11 @@
  * (Supabase), so pages will not need to change when real data is connected.
  */
 
+/** Brand-new or pre-owned. Used for the New Cars / Used Cars split and filters. */
+export const vehicleCategories = ['new', 'used'] as const
+export type VehicleCategory = (typeof vehicleCategories)[number]
+export const vehicleCategoryLabels: Record<VehicleCategory, string> = { new: 'New', used: 'Used' }
+
 export const vehicleStatuses = ['available', 'sold'] as const
 export type VehicleStatus = (typeof vehicleStatuses)[number]
 
@@ -56,6 +61,9 @@ export type Vehicle = {
   bodyType: BodyType
   drive: Drive
   colour: string
+  /** New or used (pre-owned). */
+  category: VehicleCategory
+  /** Detailed condition grade shown in the specifications, e.g. "Foreign Used". */
   condition: Condition
   status: VehicleStatus
   featured: boolean

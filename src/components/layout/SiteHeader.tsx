@@ -1,38 +1,43 @@
 import { useState } from 'react'
-import { NavLink, useLocation } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { Container } from '@/components/ui/Container'
 import { HeaderLogo } from '@/components/ui/Logo'
 import { WhatsAppIcon } from '@/components/ui/Icons'
-import { primaryNav } from '@/config/routes'
+import { isNavItemActive, mobileNav, primaryNav } from '@/config/routes'
 import { whatsappLink } from '@/lib/contact'
 
-const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `text-xs font-semibold tracking-label uppercase transition-colors duration-300 ${
-    isActive ? 'text-gold' : 'text-ivory-muted hover:text-ivory'
-  }`
-
 export function SiteHeader() {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
+  const here = pathname + search
   // Remember which page the menu was opened on; navigating elsewhere closes it automatically.
   const [menuOpenedAt, setMenuOpenedAt] = useState<string | null>(null)
-  const menuOpen = menuOpenedAt === pathname
+  const menuOpen = menuOpenedAt === here
+  const active = (to: string) => isNavItemActive(to, pathname, search)
 
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-ink/90 backdrop-blur-md">
       <Container className="flex h-16 items-center justify-between sm:h-20">
         <HeaderLogo />
 
-        <nav aria-label="Main" className="hidden items-center gap-10 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex xl:gap-9">
           {primaryNav.map((item) => (
-            <NavLink key={item.to} to={item.to} className={navLinkClass}>
+            <Link
+              key={item.to}
+              to={item.to}
+              aria-current={active(item.to) ? 'page' : undefined}
+              className={`text-xs font-semibold tracking-label whitespace-nowrap uppercase transition-colors duration-300 ${
+                active(item.to) ? 'text-gold' : 'text-ivory-muted hover:text-ivory'
+              }`}
+            >
               {item.label}
-            </NavLink>
+            </Link>
           ))}
+          {/* The floating WhatsApp button is always available; this one is added where space allows. */}
           <a
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-gold/50 px-4 py-2.5 text-xs font-semibold tracking-label text-gold uppercase transition-colors duration-300 hover:bg-gold hover:text-ink"
+            className="hidden items-center gap-2 border border-gold/50 px-4 py-2.5 text-xs font-semibold tracking-label text-gold uppercase transition-colors duration-300 hover:bg-gold hover:text-ink xl:inline-flex"
           >
             <WhatsAppIcon />
             WhatsApp
@@ -41,11 +46,11 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="-mr-2 p-2 text-ivory md:hidden"
+          className="-mr-2 p-2 text-ivory lg:hidden"
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          onClick={() => setMenuOpenedAt(menuOpen ? null : pathname)}
+          onClick={() => setMenuOpenedAt(menuOpen ? null : here)}
         >
           <span aria-hidden="true" className="relative block h-3 w-6">
             <span
@@ -59,24 +64,29 @@ export function SiteHeader() {
       </Container>
 
       {menuOpen && (
-        <nav id="mobile-menu" aria-label="Main" className="border-t border-line/70 md:hidden">
-          <Container className="flex flex-col gap-1 py-6">
-            {primaryNav.map((item) => (
-              <NavLink
+        <nav
+          id="mobile-menu"
+          aria-label="Main"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line/70 lg:hidden"
+        >
+          <Container className="flex flex-col py-5">
+            {mobileNav.map((item) => (
+              <Link
                 key={item.to}
                 to={item.to}
-                className={({ isActive }) =>
-                  `py-3 font-display text-3xl ${isActive ? 'text-gold' : 'text-ivory'}`
-                }
+                aria-current={active(item.to) ? 'page' : undefined}
+                className={`border-b border-line/50 py-3 font-display text-2xl last:border-b-0 ${
+                  active(item.to) ? 'text-gold' : 'text-ivory'
+                }`}
               >
                 {item.label}
-              </NavLink>
+              </Link>
             ))}
             <a
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center justify-center gap-2 bg-gold px-6 py-3.5 text-xs font-semibold tracking-label text-ink uppercase"
+              className="mt-5 inline-flex items-center justify-center gap-2 bg-gold px-6 py-3.5 text-xs font-semibold tracking-label text-ink uppercase"
             >
               <WhatsAppIcon />
               Chat on WhatsApp

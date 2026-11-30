@@ -30,5 +30,14 @@ export const site = {
     phone: '+254115401635',
     phoneDisplay: '+254 115 401 635',
   },
+  /**
+   * Official social accounts. Paste each verified profile URL in place of
+   * `null` (e.g. 'https://www.facebook.com/...'); until then the footer shows
+   * the account name without a link.
+   */
+  social: {
+    facebook: { accountName: 'Jostecahaan Motors', url: null as string | null },
+    instagram: { accountName: 'Jostecahaan Motors', url: null as string | null },
+  },
   builtBy: { name: 'NovaPixel Labs' },
 } as const

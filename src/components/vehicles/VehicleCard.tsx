@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { DemoBadge, StatusBadge } from '@/components/vehicles/Badges'
+import { CategoryBadge, DemoBadge, StatusBadge } from '@/components/vehicles/Badges'
 import { VehicleMedia } from '@/components/vehicles/VehicleMedia'
 import { routes } from '@/config/routes'
 import { vehicleTitle, type Vehicle } from '@/features/vehicles/types'
@@ -20,6 +20,7 @@ export function VehicleCard({ vehicle, priority }: VehicleCardProps) {
           className={`transition-opacity duration-500 ${sold ? 'opacity-60' : 'group-hover:opacity-90'}`}
         />
         <div className="absolute top-3 left-3 flex flex-wrap gap-2">
+          <CategoryBadge category={vehicle.category} />
           <StatusBadge status={vehicle.status} />
           {vehicle.isDemo && <DemoBadge />}
         </div>

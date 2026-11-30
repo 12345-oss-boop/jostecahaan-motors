@@ -5,12 +5,20 @@ import {
   sortOptions,
   type VehicleFilters as Filters,
 } from '@/features/vehicles/filters'
-import { bodyTypes, fuelTypes, transmissions } from '@/features/vehicles/types'
+import {
+  bodyTypes,
+  fuelTypes,
+  transmissions,
+  vehicleCategories,
+  vehicleCategoryLabels,
+} from '@/features/vehicles/types'
 import { formatKSh } from '@/lib/format'
 
 type VehicleFiltersProps = {
   filters: Filters
   makes: string[]
+  /** Models of the selected make (empty when no make is chosen). */
+  models: string[]
   /** Called with a URL parameter name and new value (null clears it). */
   onChange: (key: string, value: string | null) => void
   onReset: () => void
@@ -43,7 +51,7 @@ function Field({ label, children }: { label: string; children: (id: string) => R
   )
 }
 
-export function VehicleFilters({ filters, makes, onChange, onReset }: VehicleFiltersProps) {
+export function VehicleFilters({ filters, makes, models, onChange, onReset }: VehicleFiltersProps) {
   const [open, setOpen] = useState(false)
   const active = countActiveFilters(filters)
   const panelId = useId()
@@ -69,8 +77,25 @@ export function VehicleFilters({ filters, makes, onChange, onReset }: VehicleFil
 
       <div
         id={panelId}
-        className={`${open ? 'grid' : 'hidden'} gap-5 border-t border-line p-5 sm:grid-cols-2 lg:grid lg:grid-cols-6 lg:border-t-0`}
+        className={`${open ? 'grid' : 'hidden'} gap-5 border-t border-line p-5 sm:grid-cols-2 lg:grid lg:grid-cols-4 lg:border-t-0`}
       >
+        <Field label="Condition">
+          {(id) => (
+            <select
+              id={id}
+              className={selectClass}
+              value={filters.category ?? ''}
+              onChange={(e) => onChange('condition', e.target.value || null)}
+            >
+              <option value="">New &amp; used</option>
+              {vehicleCategories.map((c) => (
+                <option key={c} value={c}>
+                  {vehicleCategoryLabels[c]}
+                </option>
+              ))}
+            </select>
+          )}
+        </Field>
         <Field label="Make">
           {(id) => (
             <select
@@ -82,6 +107,22 @@ export function VehicleFilters({ filters, makes, onChange, onReset }: VehicleFil
               <option value="">All makes</option>
               {makes.map((make) => (
                 <option key={make}>{make}</option>
+              ))}
+            </select>
+          )}
+        </Field>
+        <Field label="Model">
+          {(id) => (
+            <select
+              id={id}
+              className={`${selectClass} disabled:cursor-not-allowed disabled:opacity-50`}
+              value={filters.model ?? ''}
+              disabled={!filters.make}
+              onChange={(e) => onChange('model', e.target.value || null)}
+            >
+              <option value="">{filters.make ? 'All models' : 'Choose a make first'}</option>
+              {models.map((model) => (
+                <option key={model}>{model}</option>
               ))}
             </select>
           )}
@@ -167,7 +208,7 @@ export function VehicleFilters({ filters, makes, onChange, onReset }: VehicleFil
           )}
         </Field>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 sm:col-span-2 lg:col-span-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 sm:col-span-2 lg:col-span-4">
           <label className="inline-flex cursor-pointer items-center gap-3 text-sm text-ivory-muted">
             <input
               type="checkbox"
