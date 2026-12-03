@@ -6,7 +6,10 @@ type VehicleMediaProps = {
   vehicle: Vehicle
   /** Which photo to show (defaults to the cover photo). */
   index?: number
-  /** Load immediately (use for the first, most visible image on a page). */
+  /**
+   * Load immediately and ahead of other images. Use for the one most visible
+   * image at the top of a page (e.g. the first inventory card) only.
+   */
   priority?: boolean
   /** How wide the image is shown, so the browser can choose the right file size. */
   sizes?: string
@@ -31,6 +34,7 @@ export function VehicleMedia({
           sizes={sizes}
           alt={image.alt || vehicleTitle(vehicle)}
           loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
           decoding="async"
           className="h-full w-full object-cover"
         />
