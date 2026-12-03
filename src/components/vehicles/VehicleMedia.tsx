@@ -1,4 +1,5 @@
 import { VehicleArtwork } from '@/components/vehicles/VehicleArtwork'
+import { responsiveImageProps } from '@/features/vehicles/images'
 import { vehicleTitle, type Vehicle } from '@/features/vehicles/types'
 
 type VehicleMediaProps = {
@@ -7,6 +8,8 @@ type VehicleMediaProps = {
   index?: number
   /** Load immediately (use for the first, most visible image on a page). */
   priority?: boolean
+  /** How wide the image is shown, so the browser can choose the right file size. */
+  sizes?: string
   className?: string
 }
 
@@ -15,6 +18,7 @@ export function VehicleMedia({
   vehicle,
   index = 0,
   priority = false,
+  sizes = '100vw',
   className = '',
 }: VehicleMediaProps) {
   const image = vehicle.images[index]
@@ -23,7 +27,8 @@ export function VehicleMedia({
     <div className={`relative aspect-[16/10] overflow-hidden bg-graphite ${className}`}>
       {image ? (
         <img
-          src={image.src}
+          {...responsiveImageProps(image)}
+          sizes={sizes}
           alt={image.alt || vehicleTitle(vehicle)}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"

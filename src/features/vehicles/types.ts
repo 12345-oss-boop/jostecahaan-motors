@@ -42,6 +42,16 @@ export type VehicleImage = {
    * from the file name (e.g. "04-dashboard.webp"), or left generic.
    */
   view?: ImageView
+  /** Pixel size of `src`, the full-size photo. */
+  width?: number
+  height?: number
+  /**
+   * Smaller copies of the same photo, so browsers can download only the size
+   * they need (e.g. a 960 px copy in a "medium" folder). Copies cropped to
+   * 16:10 are fine: every place that shows them uses a 16:10 frame.
+   * The full-screen viewer always uses `src`.
+   */
+  smaller?: { src: string; width: number }[]
 }
 
 export type Vehicle = {

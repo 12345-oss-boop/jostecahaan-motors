@@ -13,6 +13,8 @@ vehicle model, not a specific car in JOSTECAHAAN MOTORS stock.
 - Resized to 1600 px wide and converted to WebP.
 - Prado: number plate blurred for privacy.
 - 480 × 300 px thumbnails in each `thumbs/` folder, cropped from the same photos.
+- 960 px wide copies in each `medium/` folder (WebP quality 78), so smaller
+  screens download less. The full-size 1600 px photos are unchanged.
 
 Licences checked on 27 November 2026; both pages state "Free to use under the
 Unsplash License".

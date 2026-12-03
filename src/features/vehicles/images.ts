@@ -44,3 +44,24 @@ export function thumbnailSrc(image: VehicleImage): string {
   const dir = image.src.slice(0, image.src.lastIndexOf(name))
   return `${dir}thumbs/${name}`
 }
+
+/**
+ * `srcSet`, `width` and `height` for an <img>, so the browser picks the
+ * smallest copy that still looks sharp (see `VehicleImage.smaller`). Pair it
+ * with a `sizes` attribute that describes how wide the image is shown.
+ * Photos without size information simply use `src`.
+ */
+export function responsiveImageProps(image: VehicleImage) {
+  const { src, width, height, smaller = [] } = image
+  if (!width || !height) return { src }
+  const candidates = [...smaller.filter((copy) => copy.width < width), { src, width }]
+  return {
+    src,
+    srcSet:
+      candidates.length > 1
+        ? candidates.map((copy) => `${copy.src} ${copy.width}w`).join(', ')
+        : undefined,
+    width,
+    height,
+  }
+}

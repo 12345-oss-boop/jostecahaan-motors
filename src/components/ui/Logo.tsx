@@ -83,6 +83,8 @@ export function HeaderLogo() {
         <span className="font-display text-[1.05rem] leading-none font-semibold tracking-[0.12em] text-ivory lg:text-xl">
           JOSTECAHAAN
         </span>
+        {/* The space makes the visible text read "JOSTECAHAAN MOTORS", matching the
+            link's name for voice control. It takes no room in the column layout. */}{' '}
         <span className="mt-1.5 flex items-center gap-2">
           <span className="h-px flex-1 bg-gold/70" />
           <span className="text-[0.625rem] leading-none font-semibold tracking-wordmark text-gold lg:text-[0.6875rem]">

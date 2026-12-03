@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { Container } from '@/components/ui/Container'
 import { HeaderLogo } from '@/components/ui/Logo'
@@ -13,6 +13,19 @@ export function SiteHeader() {
   const [menuOpenedAt, setMenuOpenedAt] = useState<string | null>(null)
   const menuOpen = menuOpenedAt === here
   const active = (to: string) => isNavItemActive(to, pathname, search)
+  const toggleRef = useRef<HTMLButtonElement>(null)
+
+  // While the menu is open, Escape closes it and returns focus to the menu button.
+  useEffect(() => {
+    if (!menuOpen) return
+    function handleKeyDown(event: globalThis.KeyboardEvent) {
+      if (event.key !== 'Escape') return
+      setMenuOpenedAt(null)
+      toggleRef.current?.focus()
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [menuOpen])
 
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-ink/90 backdrop-blur-md">
@@ -45,6 +58,7 @@ export function SiteHeader() {
         </nav>
 
         <button
+          ref={toggleRef}
           type="button"
           className="-mr-2 p-2 text-ivory lg:hidden"
           aria-expanded={menuOpen}

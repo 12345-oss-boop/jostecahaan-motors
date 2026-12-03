@@ -1,4 +1,5 @@
 import { createBrowserRouter } from 'react-router'
+import { AdminRouteLoading } from '@/components/layout/AdminRouteLoading'
 import { PublicLayout } from '@/components/layout/PublicLayout'
 import { RouteErrorPage } from '@/pages/RouteErrorPage'
 import { HomePage } from '@/pages/HomePage'
@@ -43,6 +44,8 @@ export const router = createBrowserRouter([
   {
     path: '/admin',
     ErrorBoundary: RouteErrorPage,
+    // Shown while the admin code downloads on a first visit straight to /admin.
+    HydrateFallback: AdminRouteLoading,
     lazy: async () => ({
       Component: (await import('@/components/layout/AdminLayout')).AdminLayout,
     }),
