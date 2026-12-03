@@ -24,11 +24,85 @@
   --color-ivory-muted: #b9b2a4;
   --color-ivory-faint: #8b867c;
 
-  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
+  --font-sans:
+    'Manrope Variable', 'Manrope Fallback', 'Manrope Fallback Android', ui-sans-serif, system-ui,
+    sans-serif;
+  --font-display:
+    'Cormorant Garamond', 'Cormorant Fallback', 'Cormorant Fallback Android', ui-serif, Georgia,
+    serif;
 
   --tracking-wordmark: 0.32em;
   --tracking-label: 0.22em;
+}
+
+/*
+ * Size-matched stand-ins for the web fonts.
+ * While Cormorant Garamond and Manrope download, the browser draws text in a
+ * common system font. These rules scale that system font to take up the same
+ * space as the web font, so text does not jump when the real font arrives.
+ * Values were measured from the font files (Times New Roman and Arial metrics;
+ * Liberation Serif/Sans are their metric-compatible equivalents on Linux).
+ */
+@font-face {
+  font-family: 'Cormorant Fallback';
+  font-style: normal;
+  src:
+    local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'),
+    local('LiberationSerif'), local('Tinos');
+  size-adjust: 95.56%;
+  ascent-override: 96.69%;
+  descent-override: 30.03%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Cormorant Fallback';
+  font-style: italic;
+  src:
+    local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'),
+    local('Liberation Serif Italic'), local('LiberationSerif-Italic'), local('Tinos Italic');
+  size-adjust: 87.69%;
+  ascent-override: 105.37%;
+  descent-override: 32.73%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Manrope Fallback';
+  font-style: normal;
+  src:
+    local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'),
+    local('Arimo');
+  size-adjust: 101.66%;
+  ascent-override: 104.86%;
+  descent-override: 29.51%;
+  line-gap-override: 0%;
+}
+
+/*
+ * Android has none of the fonts above, so these second stand-ins use Android's
+ * own system fonts (Noto Serif and Roboto), with metrics measured the same way.
+ * Browsers only reach them when every font in the rules above is missing, so
+ * Windows, macOS and Linux are unaffected.
+ */
+@font-face {
+  font-family: 'Cormorant Fallback Android';
+  font-style: normal;
+  src: local('Noto Serif'), local('NotoSerif'), local('NotoSerif-Regular');
+  size-adjust: 81.5%;
+  ascent-override: 113.38%;
+  descent-override: 35.22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Manrope Fallback Android';
+  font-style: normal;
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 102.23%;
+  ascent-override: 104.27%;
+  descent-override: 29.34%;
+  line-gap-override: 0%;
 }
 
 @layer base {
