@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { BrandGrid } from '@/components/brands/BrandGrid'
 import { EnquiryButtons } from '@/components/contact/EnquiryButtons'
+import { HeroBackground } from '@/components/home/HeroBackground'
 import { ReviewList } from '@/components/reviews/ReviewList'
 import { Seo } from '@/components/seo/Seo'
 import { ButtonLink } from '@/components/ui/ButtonLink'
@@ -71,9 +72,10 @@ export function HomePage() {
       <Seo />
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-line">
-        <Container className="grid items-center gap-14 py-16 sm:py-24 lg:grid-cols-12 lg:gap-10 lg:py-28">
-          <div className="lg:col-span-6">
+      <section className="relative isolate flex min-h-[38rem] items-center overflow-hidden border-b border-line sm:min-h-[42rem] lg:max-h-[56rem] lg:min-h-[calc(100svh-5rem)]">
+        <HeroBackground />
+        <Container className="py-14 sm:py-24 lg:py-28">
+          <div className="max-w-2xl">
             <p className="eyebrow">
               {site.location.city}, {site.location.country}
             </p>
@@ -81,49 +83,24 @@ export function HomePage() {
               Drive away in something
               <em className="block text-gold not-italic"> exceptional.</em>
             </h1>
-            <p className="mt-8 max-w-lg text-base leading-relaxed text-ivory-muted sm:text-lg">
+            <p className="mt-8 max-w-lg text-base leading-relaxed text-ivory sm:text-lg">
               {site.name} offers premium vehicles in {site.location.city}, presented honestly and
               priced clearly in Kenyan Shillings.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink to={routes.vehicles}>
-                View inventory
+              <ButtonLink to={routes.vehicles} className="sm:px-8 sm:py-4">
+                Explore Our Collection
                 <ArrowIcon />
               </ButtonLink>
-              <ButtonLink to={routes.contact} variant="outline">
+              <ButtonLink to={routes.contact} variant="outline" className="bg-ink/40">
                 Contact us
               </ButtonLink>
             </div>
-            <p className="mt-12 flex items-center gap-4 font-display text-xl text-ivory-muted italic sm:text-2xl">
+            <p className="mt-12 flex items-center gap-4 pr-20 font-display text-xl text-ivory italic sm:pr-0 sm:text-2xl">
               <span aria-hidden="true" className="h-px w-10 shrink-0 bg-gold" />
               {site.slogan}
             </p>
           </div>
-
-          {/* Showroom panel — swap for a genuine photograph when the client supplies one. */}
-          <figure className="relative lg:col-span-6">
-            <div className="relative border border-line">
-              <VehicleArtwork bodyType="SUV" className="aspect-[16/10]" />
-              {(
-                [
-                  'top-0 left-0 border-t border-l',
-                  'top-0 right-0 border-t border-r',
-                  'bottom-0 left-0 border-b border-l',
-                  'bottom-0 right-0 border-b border-r',
-                ] as const
-              ).map((pos) => (
-                <span
-                  key={pos}
-                  aria-hidden="true"
-                  className={`absolute size-5 border-gold ${pos} -m-px`}
-                />
-              ))}
-            </div>
-            <figcaption className="mt-4 flex items-center justify-between text-[0.65rem] font-medium tracking-label text-ivory-faint uppercase">
-              <span>The showroom</span>
-              <span>Illustration</span>
-            </figcaption>
-          </figure>
         </Container>
       </section>
 
