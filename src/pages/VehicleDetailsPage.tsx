@@ -69,17 +69,42 @@ function SimilarVehicles({ vehicle }: { vehicle: Vehicle }) {
   )
 }
 
+/**
+ * Loading placeholder shaped like the finished page (breadcrumbs, photo,
+ * summary) and at least a screen tall, so the footer never appears and then
+ * jumps down when the vehicle loads.
+ */
+function VehicleDetailsSkeleton() {
+  return (
+    <Container className="min-h-[100svh] pt-8 pb-16 sm:pt-10 sm:pb-20" aria-busy="true">
+      {/* <output> has the built-in role="status", so screen readers announce it. */}
+      <output className="sr-only">Loading vehicle…</output>
+      <div aria-hidden="true">
+        <div className="h-4 w-56 max-w-full animate-pulse bg-graphite" />
+        <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="aspect-[16/10] animate-pulse border border-line bg-graphite lg:col-span-7" />
+          <div className="lg:col-span-5">
+            <div className="flex gap-2">
+              <div className="h-6 w-16 animate-pulse bg-graphite" />
+              <div className="h-6 w-20 animate-pulse bg-graphite" />
+            </div>
+            <div className="mt-6 h-3 w-28 animate-pulse bg-graphite" />
+            <div className="mt-4 h-10 w-3/4 animate-pulse bg-graphite sm:h-12" />
+            <div className="mt-3 h-10 w-1/2 animate-pulse bg-graphite sm:h-12" />
+            <div className="mt-6 h-9 w-48 animate-pulse bg-graphite" />
+            <div className="mt-8 h-12 w-full animate-pulse bg-graphite" />
+          </div>
+        </div>
+      </div>
+    </Container>
+  )
+}
+
 export function VehicleDetailsPage() {
   const { slug = '' } = useParams()
   const { data: vehicle, isPending } = useVehicle(slug)
 
-  if (isPending) {
-    return (
-      <Container className="py-16" aria-busy="true">
-        <div className="aspect-[16/10] max-w-3xl animate-pulse bg-graphite" />
-      </Container>
-    )
-  }
+  if (isPending) return <VehicleDetailsSkeleton />
 
   if (!vehicle) return <NotFoundPage />
 
