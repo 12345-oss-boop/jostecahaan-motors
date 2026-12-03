@@ -7,6 +7,14 @@ import { formatKSh, formatMileage } from '@/lib/format'
 
 type VehicleCardProps = { vehicle: Vehicle; priority?: boolean }
 
+/**
+ * Width of a card photo in the inventory grid (see VehicleGrid and Container):
+ * 3 columns from 1024 px (fixed once the 1280 px container is full),
+ * 2 columns from 640 px, otherwise the full width minus the page margins.
+ */
+const cardImageSizes =
+  '(min-width: 1280px) 379px, (min-width: 1024px) calc((100vw - 144px) / 3), (min-width: 640px) calc((100vw - 84px) / 2), calc(100vw - 40px)'
+
 export function VehicleCard({ vehicle, priority }: VehicleCardProps) {
   const sold = vehicle.status === 'sold'
   const specs = [formatMileage(vehicle.mileageKm), vehicle.transmission, vehicle.fuelType]
@@ -17,6 +25,7 @@ export function VehicleCard({ vehicle, priority }: VehicleCardProps) {
         <VehicleMedia
           vehicle={vehicle}
           priority={priority}
+          sizes={cardImageSizes}
           className={`transition-opacity duration-500 ${sold ? 'opacity-60' : 'group-hover:opacity-90'}`}
         />
         <div className="absolute top-3 left-3 flex flex-wrap gap-2">

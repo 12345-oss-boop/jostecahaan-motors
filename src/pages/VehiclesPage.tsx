@@ -78,6 +78,8 @@ export function VehiclesPage() {
           onReset={resetFilters}
         />
 
+        {/* Keeps the heading outline in order: page title (h1) > this > vehicle names (h3). */}
+        <h2 className="sr-only">Available vehicles</h2>
         <p className="mt-8 mb-6 text-sm text-ivory-muted" aria-live="polite">
           {isPending
             ? 'Loading vehicles…'
@@ -105,7 +107,7 @@ export function VehiclesPage() {
             />
           </div>
         ) : (
-          <VehicleGrid vehicles={results} isLoading={isPending} />
+          <VehicleGrid vehicles={results} isLoading={isPending} priorityCount={1} />
         )}
       </Container>
     </>

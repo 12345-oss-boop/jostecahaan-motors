@@ -42,6 +42,18 @@ export const demoVehicles: Vehicle[] = [
     images: [
       {
         src: '/images/vehicles/2019-toyota-land-cruiser-prado-tx-l/01-front-three-quarter.webp',
+        width: 1600,
+        height: 1067,
+        smaller: [
+          {
+            src: '/images/vehicles/2019-toyota-land-cruiser-prado-tx-l/thumbs/01-front-three-quarter.webp',
+            width: 480,
+          },
+          {
+            src: '/images/vehicles/2019-toyota-land-cruiser-prado-tx-l/medium/01-front-three-quarter.webp',
+            width: 960,
+          },
+        ],
         alt: 'Front three-quarter view of a white Toyota Land Cruiser Prado parked beside a lake',
       },
     ],
@@ -79,6 +91,18 @@ export const demoVehicles: Vehicle[] = [
     images: [
       {
         src: '/images/vehicles/2018-mercedes-benz-c200-avantgarde/01-front-three-quarter.webp',
+        width: 1600,
+        height: 975,
+        smaller: [
+          {
+            src: '/images/vehicles/2018-mercedes-benz-c200-avantgarde/thumbs/01-front-three-quarter.webp',
+            width: 480,
+          },
+          {
+            src: '/images/vehicles/2018-mercedes-benz-c200-avantgarde/medium/01-front-three-quarter.webp',
+            width: 960,
+          },
+        ],
         alt: 'Front view of a black Mercedes-Benz C-Class saloon on a gravel road',
       },
     ],

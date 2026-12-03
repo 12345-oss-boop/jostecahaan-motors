@@ -2,11 +2,19 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 're
 import { ChevronLeftIcon, ChevronRightIcon, ExpandIcon } from '@/components/ui/Icons'
 import { VehicleLightbox } from '@/components/vehicles/VehicleLightbox'
 import { VehicleMedia } from '@/components/vehicles/VehicleMedia'
-import { imageLabel, thumbnailSrc } from '@/features/vehicles/images'
+import { imageLabel, responsiveImageProps, thumbnailSrc } from '@/features/vehicles/images'
 import { vehicleTitle, type Vehicle, type VehicleImage } from '@/features/vehicles/types'
 
 const controlClass =
   'grid size-11 place-items-center bg-ink/75 text-ivory ring-1 ring-line/80 backdrop-blur-sm transition-colors hover:bg-gold hover:text-ink focus-visible:bg-gold focus-visible:text-ink'
+
+/**
+ * Width of the main photo on the vehicle page: 7 of 12 columns from 1024 px
+ * (fixed once the 1280 px container is full), otherwise the full width minus
+ * the page margins.
+ */
+const galleryImageSizes =
+  '(min-width: 1280px) 671px, (min-width: 1024px) calc(58.33vw - 76px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)'
 
 function scrollBehavior(): ScrollBehavior {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
@@ -107,9 +115,11 @@ function Gallery({ vehicle }: { vehicle: Vehicle }) {
                 tabIndex={i === active ? 0 : -1}
               >
                 <img
-                  src={image.src}
+                  {...responsiveImageProps(image)}
+                  sizes={galleryImageSizes}
                   alt={image.alt}
                   loading={i === 0 ? 'eager' : 'lazy'}
+                  fetchPriority={i === 0 ? 'high' : undefined}
                   decoding="async"
                   draggable={false}
                   className="h-full w-full object-cover"

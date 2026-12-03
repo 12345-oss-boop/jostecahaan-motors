@@ -5,12 +5,18 @@ type VehicleGridProps = {
   vehicles?: Vehicle[]
   isLoading?: boolean
   skeletonCount?: number
+  /**
+   * Number of cards whose photos load straight away. Use it only where the
+   * grid is at the top of the page; elsewhere photos load as they scroll near.
+   */
+  priorityCount?: number
 }
 
 export function VehicleGrid({
   vehicles = [],
   isLoading = false,
   skeletonCount = 6,
+  priorityCount = 0,
 }: VehicleGridProps) {
   return (
     <div
@@ -20,7 +26,7 @@ export function VehicleGrid({
       {isLoading
         ? Array.from({ length: skeletonCount }, (_, i) => <VehicleCardSkeleton key={i} />)
         : vehicles.map((vehicle, i) => (
-            <VehicleCard key={vehicle.id} vehicle={vehicle} priority={i < 3} />
+            <VehicleCard key={vehicle.id} vehicle={vehicle} priority={i < priorityCount} />
           ))}
     </div>
   )
