@@ -520,14 +520,14 @@ export function SellYourCarPage() {
                     consignment agreement, and I have read the{' '}
                     <Link
                       to={routes.privacy}
-                      className="text-gold underline-offset-4 hover:underline"
+                      className="text-gold underline decoration-gold/50 underline-offset-4 hover:decoration-gold"
                     >
                       Privacy Policy
                     </Link>{' '}
                     and{' '}
                     <Link
                       to={routes.terms}
-                      className="text-gold underline-offset-4 hover:underline"
+                      className="text-gold underline decoration-gold/50 underline-offset-4 hover:decoration-gold"
                     >
                       Terms of Use
                     </Link>

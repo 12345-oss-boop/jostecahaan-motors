@@ -55,7 +55,7 @@ export function LegalLayout({ title, intro, updated, sections }: LegalLayoutProp
                 <h2 className="font-display text-2xl text-ivory sm:text-3xl">
                   {i + 1}. {s.title}
                 </h2>
-                <div className="legal-body mt-4 space-y-4 text-[0.95rem] leading-relaxed text-ivory-muted [&_a]:text-gold [&_a]:underline-offset-4 hover:[&_a]:underline [&_li]:pl-1 [&_strong]:text-ivory [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
+                <div className="legal-body mt-4 space-y-4 text-[0.95rem] leading-relaxed text-ivory-muted [&_a]:text-gold [&_a]:underline [&_a]:decoration-gold/50 [&_a]:underline-offset-4 hover:[&_a]:decoration-gold [&_li]:pl-1 [&_strong]:text-ivory [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
                   {s.body}
                 </div>
               </section>
