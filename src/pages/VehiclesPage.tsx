@@ -7,6 +7,7 @@ import { Container } from '@/components/ui/Container'
 import { DemoNotice } from '@/components/vehicles/DemoNotice'
 import { VehicleFilters } from '@/components/vehicles/VehicleFilters'
 import { VehicleGrid } from '@/components/vehicles/VehicleGrid'
+import { routes } from '@/config/routes'
 import { site } from '@/config/site'
 import {
   applyFilters,
@@ -30,12 +31,15 @@ export function VehiclesPage() {
     () => availableModels(vehicles ?? [], filters.make),
     [vehicles, filters.make],
   )
+  // New Cars and Used Cars are menu pages, so they keep their own canonical
+  // address; every other filter, sort or tracking code points to the page it
+  // belongs to (see Seo.tsx).
   const heading =
     filters.category === 'new'
-      ? { seo: 'New Cars', title: 'New cars' }
+      ? { seo: 'New Cars', title: 'New cars', canonical: routes.newCars }
       : filters.category === 'used'
-        ? { seo: 'Used Cars', title: 'Used cars' }
-        : { seo: 'Inventory', title: 'Vehicles for sale' }
+        ? { seo: 'Used Cars', title: 'Used cars', canonical: routes.usedCars }
+        : { seo: 'Inventory', title: 'Vehicles for sale', canonical: routes.vehicles }
 
   function updateFilter(key: string, value: string | null) {
     setParams(
@@ -59,6 +63,7 @@ export function VehiclesPage() {
     <>
       <Seo
         title={heading.seo}
+        canonicalPath={heading.canonical}
         description={`Browse vehicles for sale at ${site.name}, ${site.location.city}. Prices in Kenyan Shillings.`}
       />
       <PageHeader

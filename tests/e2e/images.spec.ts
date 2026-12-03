@@ -110,24 +110,30 @@ for (const width of [375, 700, 1100, 1366, 1920]) {
   })
 }
 
+/** "loading/fetchpriority" for every card photo on the page, e.g. "eager/high". */
+const cardLoading = (page: Page) =>
+  page
+    .locator('main article img')
+    .evaluateAll((imgs) =>
+      imgs.map(
+        (i) => `${(i as HTMLImageElement).loading}/${i.getAttribute('fetchpriority') ?? '-'}`,
+      ),
+    )
+
 test('only the photo at the top of the page loads straight away', async ({ browser }) => {
   const options = devices['Pixel 7']
 
+  // Inventory: only the first card is fetched immediately, with high priority.
   const list = await open(browser, options, '/vehicles')
-  expect(
-    await list.page
-      .locator('main article img')
-      .evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).loading)),
-  ).toEqual(['eager', 'lazy'])
+  expect(await cardLoading(list.page)).toEqual(['eager/high', 'lazy/-'])
   await list.context.close()
 
+  // Home page cards sit below the hero: all lazy, none prioritised.
   const home = await open(browser, options, '/')
-  const homeLoading = await home.page
-    .locator('main article img')
-    .evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).loading))
-  expect(homeLoading.length).toBeGreaterThan(0)
+  const homeCards = await cardLoading(home.page)
+  expect(homeCards.length).toBeGreaterThan(0)
   expect(
-    homeLoading.every((value) => value === 'lazy'),
+    homeCards.every((value) => value === 'lazy/-'),
     'home page cards',
   ).toBe(true)
   await home.context.close()
@@ -138,12 +144,11 @@ test('only the photo at the top of the page loads straight away', async ({ brows
   await expect(main).toHaveAttribute('fetchpriority', 'high')
   await expect(main).toHaveAttribute('width', '1600')
   await expect(main).toHaveAttribute('height', '975')
-  // "You may also like" cards further down wait.
-  expect(
-    await detail.page
-      .locator('main article img')
-      .evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).loading)),
-  ).not.toContain('eager')
+  // "You may also like" cards further down wait, and only one photo is high priority.
+  const similarCards = await cardLoading(detail.page)
+  expect(similarCards.length).toBeGreaterThan(0)
+  expect(similarCards.every((value) => value === 'lazy/-')).toBe(true)
+  expect(await detail.page.locator('img[fetchpriority="high"]').count()).toBe(1)
   await detail.context.close()
 })
 
