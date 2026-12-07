@@ -8,7 +8,8 @@ import { formatKSh, formatMileage } from '@/lib/format'
  *
  * TODAY ("whatsapp"): nothing is stored or uploaded by the website. The
  * customer's details are turned into a WhatsApp message that THEY send to the
- * dealership, and they attach their photos in that chat.
+ * dealership, and they attach their photos in that chat (the form shows which
+ * photos to send, see photoChecklist.ts; it has no photo picker).
  *
  * LATER ("server", Step 3+): the request and photos go to a server-side
  * endpoint (a Supabase Edge Function) that re-validates the data, checks a
@@ -20,7 +21,7 @@ import { formatKSh, formatMileage } from '@/lib/format'
  */
 export const submissionMode: 'whatsapp' | 'server' = 'whatsapp'
 
-export function buildSellMessage(request: SellRequest, photoCount: number): string {
+export function buildSellMessage(request: SellRequest): string {
   const option = saleOptions.find((o) => o.value === request.saleOption)?.label ?? ''
   const lines = [
     'I would like to sell my vehicle.',
@@ -37,9 +38,7 @@ export function buildSellMessage(request: SellRequest, photoCount: number): stri
     `Phone: ${request.phone}`,
     request.email ? `Email: ${request.email}` : null,
     '',
-    photoCount > 0
-      ? `I will attach ${photoCount} photo${photoCount === 1 ? '' : 's'} in this chat.`
-      : 'I can send photos in this chat.',
+    'I will attach photos of the vehicle in this chat.',
     'I understand that sending these details does not guarantee acceptance, purchase or a consignment agreement.',
   ]
   return whatsappMessage(...lines.filter((line) => line !== null))
@@ -48,9 +47,6 @@ export function buildSellMessage(request: SellRequest, photoCount: number): stri
 export type SubmitResult = { mode: 'whatsapp'; url: string }
 
 /** Single entry point the form calls, so switching to a server later is a one-file change. */
-export async function submitSellRequest(
-  request: SellRequest,
-  photos: File[],
-): Promise<SubmitResult> {
-  return { mode: 'whatsapp', url: whatsappLink(buildSellMessage(request, photos.length)) }
+export async function submitSellRequest(request: SellRequest): Promise<SubmitResult> {
+  return { mode: 'whatsapp', url: whatsappLink(buildSellMessage(request)) }
 }

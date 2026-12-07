@@ -5,6 +5,11 @@ customer's browser (`submissionMode = 'whatsapp'` in
 `src/features/sell-your-car/submit.ts`). Nothing is stored or uploaded by the
 website.
 
+The form has **no photo picker**. It shows a checklist of the photos to send
+(`src/features/sell-your-car/photoChecklist.ts`), and customers attach them in
+the WhatsApp chat. The server version below adds photo selection back, with
+signed uploads and its own size and type checks.
+
 This is the plan for storing submissions and photos in Supabase (Step 3+)
 **without** public database writes or exposed admin credentials.
 

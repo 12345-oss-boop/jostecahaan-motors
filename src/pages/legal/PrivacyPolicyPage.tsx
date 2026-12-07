@@ -104,20 +104,19 @@ const sections: LegalSection[] = [
         <p>
           The <Link to={routes.sellYourCar}>Sell Your Car</Link> form asks for your name, phone
           number, optional email address and details of your vehicle (make, model, year, mileage,
-          transmission, fuel type, asking price and description). You can also choose photos.
+          transmission, fuel type, asking price and description). The website does not ask you to
+          choose or upload photos. If you want to share photos, you attach them in WhatsApp
+          yourself.
         </p>
         <ul>
           <li>
             The form is checked and prepared <strong>in your browser only</strong>. The website does
-            not send these details or your photos to our servers or store them.
+            not send these details to our servers or store them.
           </li>
           <li>
             When you continue, the details are written into a WhatsApp message.{' '}
             <strong>We only receive them if you send that message</strong>, and we only receive
             photos that you attach in WhatsApp yourself.
-          </li>
-          <li>
-            Photo previews shown on the page are discarded when you leave or refresh the page.
           </li>
         </ul>
         <p>
