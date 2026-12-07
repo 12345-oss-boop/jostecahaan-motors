@@ -9,6 +9,7 @@ import { VehicleFilters } from '@/components/vehicles/VehicleFilters'
 import { VehicleGrid } from '@/components/vehicles/VehicleGrid'
 import { routes } from '@/config/routes'
 import { site } from '@/config/site'
+import { whatsappMessages } from '@/config/whatsappMessages'
 import {
   applyFilters,
   availableMakes,
@@ -108,7 +109,7 @@ export function VehiclesPage() {
             </p>
             <EnquiryButtons
               className="mt-8 justify-center"
-              message={`Hello ${site.shortName}, I'm looking for ${filters.category === 'new' ? 'a new' : filters.category === 'used' ? 'a used' : 'a'} vehicle and couldn't find it on your website.`}
+              message={whatsappMessages.vehicleNotFound(filters.category)}
             />
           </div>
         ) : (

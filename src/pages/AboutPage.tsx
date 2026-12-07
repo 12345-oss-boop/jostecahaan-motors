@@ -5,6 +5,7 @@ import { ButtonLink } from '@/components/ui/ButtonLink'
 import { Container } from '@/components/ui/Container'
 import { routes } from '@/config/routes'
 import { site } from '@/config/site'
+import { whatsappMessages } from '@/config/whatsappMessages'
 
 /*
  * Copy here describes how the dealership works without inventing facts
@@ -95,7 +96,7 @@ export function AboutPage() {
             </p>
           </div>
           <div className="flex flex-col gap-3">
-            <EnquiryButtons message={`Hello ${site.shortName}, I'd like to arrange a viewing.`} />
+            <EnquiryButtons message={whatsappMessages.arrangeViewing} />
             <ButtonLink to={routes.vehicles} variant="ghost" className="sm:self-end">
               Browse inventory →
             </ButtonLink>

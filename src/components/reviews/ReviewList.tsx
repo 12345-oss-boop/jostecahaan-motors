@@ -1,6 +1,6 @@
 import { EnquiryButtons } from '@/components/contact/EnquiryButtons'
 import { reviews, type Review } from '@/config/reviews'
-import { site } from '@/config/site'
+import { whatsappMessages } from '@/config/whatsappMessages'
 
 const dateFormat = new Intl.DateTimeFormat('en-KE', { month: 'long', year: 'numeric' })
 
@@ -39,7 +39,8 @@ export function ReviewList({ limit, className = '' }: ReviewListProps) {
         </p>
         <EnquiryButtons
           className="mt-8 justify-center"
-          message={`Hello ${site.shortName}, I'd like to share a review of my experience.`}
+          message={whatsappMessages.shareReview}
+          whatsappLabel="Share your review"
         />
       </div>
     )

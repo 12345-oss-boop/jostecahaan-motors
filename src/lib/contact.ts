@@ -1,9 +1,13 @@
 import { site } from '@/config/site'
+import { whatsappMessages } from '@/config/whatsappMessages'
 
-/** Builds a wa.me link that opens WhatsApp with an optional pre-filled message. */
-export function whatsappLink(message?: string): string {
-  const base = `https://wa.me/${site.contact.whatsapp}`
-  return message ? `${base}?text=${encodeURIComponent(message)}` : base
+/**
+ * Builds a wa.me link that opens a WhatsApp chat with the dealership, with
+ * the message already typed. Without a message, it uses the standard general
+ * greeting (see src/config/whatsappMessages.ts).
+ */
+export function whatsappLink(message: string = whatsappMessages.general): string {
+  return `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(message)}`
 }
 
 export function phoneLink(): string {
