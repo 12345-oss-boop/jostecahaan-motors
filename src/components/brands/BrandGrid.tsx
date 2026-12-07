@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { EnquiryButtons } from '@/components/contact/EnquiryButtons'
 import { ArrowIcon } from '@/components/ui/Icons'
 import { brands } from '@/config/brands'
-import { site } from '@/config/site'
+import { whatsappMessages } from '@/config/whatsappMessages'
 import { inventoryUrl } from '@/features/vehicles/filters'
 import { useVehicles } from '@/features/vehicles/queries'
 
@@ -28,10 +28,7 @@ export function BrandGrid({ className = '' }: BrandGridProps) {
           Looking for a particular manufacturer? Ask us and we will tell you what is currently
           available.
         </p>
-        <EnquiryButtons
-          className="mt-8 justify-center"
-          message={`Hello ${site.shortName}, which car brands do you currently have available?`}
-        />
+        <EnquiryButtons className="mt-8 justify-center" message={whatsappMessages.brands} />
       </div>
     )
   }

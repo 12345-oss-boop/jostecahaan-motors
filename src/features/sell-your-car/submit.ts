@@ -1,4 +1,4 @@
-import { site } from '@/config/site'
+import { whatsappMessage } from '@/config/whatsappMessages'
 import { saleOptions, type SellRequest } from '@/features/sell-your-car/types'
 import { whatsappLink } from '@/lib/contact'
 import { formatKSh, formatMileage } from '@/lib/format'
@@ -23,7 +23,7 @@ export const submissionMode: 'whatsapp' | 'server' = 'whatsapp'
 export function buildSellMessage(request: SellRequest, photoCount: number): string {
   const option = saleOptions.find((o) => o.value === request.saleOption)?.label ?? ''
   const lines = [
-    `Hello ${site.shortName}, I would like to sell my vehicle.`,
+    'I would like to sell my vehicle.',
     '',
     `Option: ${option}`,
     `Vehicle: ${request.year} ${request.make} ${request.model}`,
@@ -42,7 +42,7 @@ export function buildSellMessage(request: SellRequest, photoCount: number): stri
       : 'I can send photos in this chat.',
     'I understand that sending these details does not guarantee acceptance, purchase or a consignment agreement.',
   ]
-  return lines.filter((line) => line !== null).join('\n')
+  return whatsappMessage(...lines.filter((line) => line !== null))
 }
 
 export type SubmitResult = { mode: 'whatsapp'; url: string }

@@ -73,10 +73,8 @@ export function ContactPage() {
             <p className="mt-5 font-display text-3xl leading-tight text-ivory">
               Message us on WhatsApp or give us a call.
             </p>
-            <EnquiryButtons
-              className="mt-8 sm:flex-col"
-              message={`Hello ${site.shortName}, I'd like to make an enquiry.`}
-            />
+            {/* No message given: uses the standard general greeting. */}
+            <EnquiryButtons className="mt-8 sm:flex-col" />
           </div>
         </aside>
       </Container>

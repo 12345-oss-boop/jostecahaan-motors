@@ -14,6 +14,7 @@ import { VehicleGrid } from '@/components/vehicles/VehicleGrid'
 import { VehicleSearch } from '@/components/vehicles/VehicleSearch'
 import { routes } from '@/config/routes'
 import { site } from '@/config/site'
+import { whatsappMessages } from '@/config/whatsappMessages'
 import { useFeaturedVehicles } from '@/features/vehicles/queries'
 import type { BodyType } from '@/features/vehicles/types'
 import { usingDemoInventory } from '@/features/vehicles/vehicleService'
@@ -292,7 +293,7 @@ export function HomePage() {
               Tell us what you have in mind and we will let you know what is available.
             </p>
           </div>
-          <EnquiryButtons message={`Hello ${site.shortName}, I'm looking for a vehicle.`} />
+          <EnquiryButtons message={whatsappMessages.findVehicle} />
         </Container>
       </section>
     </>
