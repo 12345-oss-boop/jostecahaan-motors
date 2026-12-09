@@ -239,7 +239,7 @@ test('Sell Your Car sends the vehicle details on WhatsApp', async ({ page }) => 
       'Name: Test Customer',
       'Phone: +254712345678',
       '',
-      'I can send photos in this chat.',
+      'I will attach photos of the vehicle in this chat.',
       'I understand that sending these details does not guarantee acceptance, purchase or a consignment agreement.',
     ),
   )

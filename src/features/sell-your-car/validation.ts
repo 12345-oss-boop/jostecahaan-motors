@@ -7,14 +7,12 @@ import { saleOptions, type SellFormValues, type SellRequest } from '@/features/s
  * (never trust browser validation alone).
  */
 
-export const photoRules = {
-  maxCount: 12,
-  maxBytes: 10 * 1024 * 1024,
-  /** Common phone-camera formats. */
-  accept: ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'],
-} as const
+/*
+ * Photos are not part of the form: customers attach them in WhatsApp (see
+ * photoChecklist.ts). Upload checks belong to the planned server version.
+ */
 
-export type SellFormErrors = Partial<Record<keyof SellFormValues | 'photos', string>>
+export type SellFormErrors = Partial<Record<keyof SellFormValues, string>>
 
 const currentYear = new Date().getFullYear()
 
@@ -37,10 +35,10 @@ function text(value: string, max: number): string {
   return value.trim().replace(/\s+/g, ' ').slice(0, max)
 }
 
-export function validateSellForm(
-  values: SellFormValues,
-  photos: File[],
-): { errors: SellFormErrors; request: SellRequest | null } {
+export function validateSellForm(values: SellFormValues): {
+  errors: SellFormErrors
+  request: SellRequest | null
+} {
   const errors: SellFormErrors = {}
 
   if (!saleOptions.some((o) => o.value === values.saleOption))
@@ -78,13 +76,6 @@ export function validateSellForm(
     errors.askingPriceKsh = 'Enter your asking price in Kenyan Shillings, for example 4,500,000.'
 
   const description = values.description.trim().slice(0, 1500)
-
-  if (photos.length > photoRules.maxCount)
-    errors.photos = `Choose up to ${photoRules.maxCount} photos.`
-  else if (photos.some((f) => !(photoRules.accept as readonly string[]).includes(f.type)))
-    errors.photos = 'Photos must be JPEG, PNG, WebP or HEIC images.'
-  else if (photos.some((f) => f.size > photoRules.maxBytes))
-    errors.photos = 'Each photo must be 10 MB or smaller.'
 
   if (!values.acceptedTerms)
     errors.acceptedTerms = 'Please confirm you have read and understood the terms above.'

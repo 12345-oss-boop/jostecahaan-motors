@@ -1,7 +1,6 @@
 import {
   useEffect,
   useId,
-  useMemo,
   useRef,
   useState,
   type ChangeEvent,
@@ -13,16 +12,17 @@ import { PageHeader } from '@/components/layout/PageHeader'
 import { Seo } from '@/components/seo/Seo'
 import { ButtonAnchor } from '@/components/ui/ButtonLink'
 import { Container } from '@/components/ui/Container'
-import { CloseIcon, WhatsAppIcon } from '@/components/ui/Icons'
+import { WhatsAppIcon } from '@/components/ui/Icons'
 import { routes } from '@/config/routes'
 import { site } from '@/config/site'
+import {
+  photoChecklist,
+  photoChecklistSummary,
+  photoTips,
+} from '@/features/sell-your-car/photoChecklist'
 import { submitSellRequest } from '@/features/sell-your-car/submit'
 import { emptySellForm, saleOptions, type SellFormValues } from '@/features/sell-your-car/types'
-import {
-  photoRules,
-  validateSellForm,
-  type SellFormErrors,
-} from '@/features/sell-your-car/validation'
+import { validateSellForm, type SellFormErrors } from '@/features/sell-your-car/validation'
 import { fuelTypes, transmissions } from '@/features/vehicles/types'
 
 const inputClass =
@@ -116,20 +116,64 @@ function Disclaimer() {
   )
 }
 
+/**
+ * The photos to send in WhatsApp. Guidance only: the website does not upload
+ * or receive photos, so there is nothing to select or tick here.
+ */
+function PhotoChecklist() {
+  const headingId = useId()
+  return (
+    <section aria-labelledby={headingId}>
+      <h2 id={headingId} className="font-display text-2xl text-ivory">
+        Photographs
+      </h2>
+      <div className="mt-5 border border-gold/30 bg-gold/[0.06] p-5 sm:p-6">
+        <p className="font-semibold text-gold-light">Photos to send in WhatsApp</p>
+        <p className="mt-2 text-sm leading-relaxed text-ivory-muted">
+          This website does not upload photos. After you press{' '}
+          <strong className="text-ivory">Continue</strong>, WhatsApp opens with your vehicle details
+          already written. Send that message, then{' '}
+          <strong className="text-ivory">attach these photos in the same chat</strong>:
+        </p>
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+          {photoChecklist.map((item) => (
+            <li
+              key={item.area}
+              className="flex gap-3 border border-line bg-ink/60 p-4 text-sm leading-relaxed text-ivory-muted"
+            >
+              <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rotate-45 bg-gold" />
+              <span>
+                <strong className="font-semibold text-ivory">{item.area}:</strong> {item.detail}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 text-sm leading-relaxed text-ivory-muted">
+          <strong className="font-semibold text-gold-light">Tips:</strong> {photoTips}
+        </p>
+      </div>
+    </section>
+  )
+}
+
 export function SellYourCarPage() {
   const [values, setValues] = useState<SellFormValues>(emptySellForm)
-  const [photos, setPhotos] = useState<File[]>([])
   const [errors, setErrors] = useState<SellFormErrors>({})
-  const [result, setResult] = useState<{ url: string; photoCount: number } | null>(null)
+  const [result, setResult] = useState<{ url: string } | null>(null)
   const formRef = useRef<HTMLFormElement>(null)
   const resultRef = useRef<HTMLDivElement>(null)
 
-  // Photo previews (object URLs are released when no longer needed).
-  const previews = useMemo(() => photos.map((file) => URL.createObjectURL(file)), [photos])
-  useEffect(() => () => previews.forEach((url) => URL.revokeObjectURL(url)), [previews])
-
+  // Move focus to the final screen, so keyboard and screen-reader users land on
+  // it. Focusing alone scrolls only as far as needed, so the box landed in a
+  // different place depending on where the visitor was (on desktop, under the
+  // sticky header). Instead, focus without scrolling, then line the box up
+  // with the top: its scroll margin (scroll-mt-28, as on the legal pages)
+  // leaves room for the header.
   useEffect(() => {
-    if (result) resultRef.current?.focus()
+    const box = resultRef.current
+    if (!result || !box) return
+    box.focus({ preventScroll: true })
+    box.scrollIntoView({ block: 'start' })
   }, [result])
 
   function set<K extends keyof SellFormValues>(key: K, value: SellFormValues[K]) {
@@ -143,16 +187,9 @@ export function SellYourCarPage() {
       set(key, e.target.value as never),
   })
 
-  function addPhotos(event: ChangeEvent<HTMLInputElement>) {
-    const chosen = Array.from(event.target.files ?? [])
-    event.target.value = '' // allow choosing the same file again
-    setPhotos((current) => [...current, ...chosen].slice(0, photoRules.maxCount))
-    setErrors((e) => ({ ...e, photos: undefined }))
-  }
-
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const validation = validateSellForm(values, photos)
+    const validation = validateSellForm(values)
     setErrors(validation.errors)
     if (!validation.request) {
       // Move focus to the first field with a problem.
@@ -163,8 +200,8 @@ export function SellYourCarPage() {
       )
       return
     }
-    const submitted = await submitSellRequest(validation.request, photos)
-    setResult({ url: submitted.url, photoCount: photos.length })
+    const submitted = await submitSellRequest(validation.request)
+    setResult({ url: submitted.url })
   }
 
   const errorCount = Object.values(errors).filter(Boolean).length
@@ -205,7 +242,7 @@ export function SellYourCarPage() {
             <div
               ref={resultRef}
               tabIndex={-1}
-              className="border border-gold/40 bg-charcoal p-6 focus:outline-none sm:p-10"
+              className="scroll-mt-28 border border-gold/40 bg-charcoal p-6 focus:outline-none sm:p-10"
             >
               <p className="eyebrow">Almost done</p>
               <h2 className="mt-4 font-display text-3xl text-ivory sm:text-4xl">
@@ -215,10 +252,8 @@ export function SellYourCarPage() {
                 <li>Tap the button below. WhatsApp opens with your details already written.</li>
                 <li>Send the message to {site.name}.</li>
                 <li>
-                  {result.photoCount > 0
-                    ? `Attach your ${result.photoCount} photo${result.photoCount === 1 ? '' : 's'} in the same chat.`
-                    : 'Attach photos of your vehicle in the same chat.'}{' '}
-                  The website does not upload them for you.
+                  Attach photos in the same chat: {photoChecklistSummary}. The website does not
+                  upload them for you.
                 </li>
               </ol>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -450,58 +485,7 @@ export function SellYourCarPage() {
                 </Field>
               </fieldset>
 
-              <fieldset>
-                <legend className="font-display text-2xl text-ivory">Photographs</legend>
-                <div className="mt-3 space-y-2 text-sm leading-relaxed text-ivory-muted">
-                  <p className="font-semibold text-ivory">Photo guidance</p>
-                  <p>
-                    Add clear photos of the outside, the interior and the dashboard (showing the
-                    mileage).
-                  </p>
-                  <p>
-                    <strong className="text-gold-light">Important:</strong> Photos are not uploaded
-                    by this website. After you continue, WhatsApp opens and you attach them yourself
-                    in the chat. Up to {photoRules.maxCount} photos, 10 MB each.
-                  </p>
-                </div>
-                <label className="mt-5 flex cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-line px-6 py-8 text-center transition-colors focus-within:border-gold hover:border-gold/60">
-                  <span className="text-sm font-semibold text-gold">Choose photos</span>
-                  <span className="text-xs text-ivory-faint">JPEG, PNG, WebP or HEIC</span>
-                  <input
-                    type="file"
-                    accept={photoRules.accept.join(',')}
-                    multiple
-                    onChange={addPhotos}
-                    className="sr-only"
-                    aria-invalid={errors.photos ? true : undefined}
-                  />
-                </label>
-                {errors.photos && <p className="mt-2 text-xs text-red-300">{errors.photos}</p>}
-                {photos.length > 0 && (
-                  <ul
-                    className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4"
-                    aria-label="Selected photos"
-                  >
-                    {photos.map((file, i) => (
-                      <li key={`${file.name}-${i}`} className="relative">
-                        <img
-                          src={previews[i]}
-                          alt={`Selected ${i + 1}: ${file.name}`}
-                          className="aspect-[4/3] w-full border border-line object-cover"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => setPhotos((list) => list.filter((_, j) => j !== i))}
-                          aria-label={`Remove photo ${i + 1}`}
-                          className="absolute top-1 right-1 grid size-8 place-items-center bg-ink/85 text-ivory hover:bg-gold hover:text-ink"
-                        >
-                          <CloseIcon className="size-4" />
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </fieldset>
+              <PhotoChecklist />
 
               <div className="space-y-5">
                 <div className="lg:hidden">
